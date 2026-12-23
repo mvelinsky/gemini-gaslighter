@@ -74,7 +74,7 @@ const matrixCells = {
   <div class="border border-ink bg-paper p-5 sm:p-6">
     <div class="mb-4 flex items-center justify-between border-b border-ink/20 pb-3 font-mono text-[11px] uppercase tracking-widest">
       <span class="text-ink-muted">EVIDENCE STAGE // 0{{ activeStep }}</span>
-      <span class="text-vermilion font-semibold">LIVE DATA</span>
+      <span data-occam="badge" class="text-vermilion font-semibold">LIVE DATA</span>
     </div>
 
     <Transition name="stage" mode="out-in">
@@ -197,7 +197,7 @@ const matrixCells = {
 
       <!-- 3: Non-Commutative Commutator -->
       <div v-else-if="activeStep === 3" key="s3" class="space-y-4">
-        <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+        <p data-occam="hint" class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
           CLICK TO TOGGLE SINGLE-MESSAGE ORDERING ([A + B] ≠ [B + A])
         </p>
 
@@ -246,7 +246,7 @@ const matrixCells = {
 
       <!-- 4: 2x2 OR-Gate Matrix -->
       <div v-else-if="activeStep === 4" key="s4" class="space-y-4">
-        <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+        <p data-occam="hint" class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
           INTERACTIVE 2×2 ABLATION — SAME PEAR / BEAM-SPLITTER PARAGRAPH
         </p>
 

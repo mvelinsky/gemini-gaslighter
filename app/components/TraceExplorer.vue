@@ -61,11 +61,11 @@ async function copyRepro() {
           <p class="font-mono text-xs uppercase tracking-[0.16em] text-vermilion font-semibold">
             PART 02 // INTERACTIVE TRACE EXPLORER
           </p>
-          <h2 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Inspect the Raw Prompts, Token Deltas &amp; Thought Traces
+          <h2 data-occam="title" class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Raw Prompts, Token Deltas, and Thought Traces
           </h2>
-          <p class="max-w-2xl text-sm leading-relaxed text-ink-muted">
-            Every entry below is backed by controlled API runs on <code class="font-mono text-ink">gemini-4-carbon</code> and live <code class="font-mono text-ink">gemini-helium</code> JSON artifacts in <code class="font-mono text-ink">evals/results/</code>.
+          <p data-occam="subtitle" class="max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Controlled <code class="font-mono text-ink">gemini-4-carbon</code> runs and live <code class="font-mono text-ink">gemini-helium</code> JSON artifacts (<code class="font-mono text-ink">evals/results/</code>)
           </p>
         </div>
 
@@ -259,15 +259,16 @@ async function copyRepro() {
       <div id="reproduce" class="mt-12 border border-ink bg-paper p-5 sm:p-6">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold">
-              REPRODUCE WITH YOUR OWN API KEY
+            <p data-occam="title" class="font-mono text-[11px] uppercase tracking-widest text-vermilion font-semibold">
+              LOCAL REPRODUCTION
             </p>
-            <p class="mt-1 text-xs text-ink-muted">
-              Clone the repository, add <code class="font-mono text-ink">GEMINI_API_KEY</code> to <code class="font-mono text-ink">.env</code>, and run the harness to compare <code class="font-mono text-ink">:countTokens</code> against <code class="font-mono text-ink">usageMetadata.promptTokenCount</code>.
+            <p data-occam="description" class="mt-1 text-xs text-ink-muted">
+              <code class="font-mono text-ink">GEMINI_API_KEY</code> in <code class="font-mono text-ink">.env</code> · <code class="font-mono text-ink">:countTokens</code> vs. <code class="font-mono text-ink">usageMetadata.promptTokenCount</code>
             </p>
           </div>
           <button
             type="button"
+            data-occam="button"
             class="border border-ink bg-ink px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-paper transition hover:bg-vermilion hover:border-vermilion cursor-pointer self-start"
             @click="copyRepro"
           >

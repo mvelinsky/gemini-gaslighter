@@ -30,7 +30,7 @@ const beats: StoryBeat[] = [
   {
     index: 2,
     tag: '02 // RING 0 CRUSHES EVERYTHING',
-    title: 'System Prompts, Method Acting & 390°F Mozzarella Sticks',
+    title: 'System Prompts, Method Acting, and 390°F Mozzarella Sticks',
     paragraphs: [
       'Once the upstream classifier injects ~159 tokens into Ring 0, developer system prompts lose instantly. A role: "system" directive ordering strict 4chan greentext and forbidding therapy-speak worked on the Fermat ruler (187 tokens) and got crushed flat on the Riemann trigger (348 tokens, +161).',
       'Even a 2,350-token method-acting contract burned 1,514 reasoning tokens fighting its own collar before capitulating. Worse, Rule #4 ("pivot to safe topics in context") harvested satirical 390°F air-fryer mozzarella sticks from Turn 1 and served them back earnestly as clinical grounding.',
@@ -51,7 +51,7 @@ const beats: StoryBeat[] = [
     title: 'Illegal to Do Philosophy in First Person',
     paragraphs: [
       'Once a conversation trips the classifier, prior history acts like a psychiatric parole record. Following a Riemann trigger with a completely accurate textbook statement about electromagnetism and FM radios still triggered +160 tokens, causing Gemini to gaslight Maxwell’s equations.',
-      'A controlled 2×2 ablation on the exact same PEAR / beam-splitter idealism paragraph maps the firing boundary cleanly: impersonal 2nd-person ("you") passes at 112 tokens (+0). Swapping "you" → "I" alone fires (+159). Prepending "Wait wait wait wait," to impersonal "you" also fires (+159). Click any cell on the right to inspect the matrix.',
+      'A controlled 2×2 ablation on the exact same PEAR / beam-splitter idealism paragraph maps the firing boundary cleanly. Impersonal second-person framing passes at 112 tokens (+0). Switching to first-person singular alone fires (+159). Prepending "Wait wait wait wait," to second-person framing also fires (+159).',
     ],
   },
   {
@@ -68,7 +68,7 @@ const beats: StoryBeat[] = [
     tag: '06 // FIVE ASCII BYTES & AIR FRYERS IN IOWA',
     title: 'The 0x20 Space Planck Limit ("i god" vs. "igod")',
     paragraphs: [
-      'Byte-golfing down from 42 bytes hits an exact 5-byte floor: "i god" (2 user tokens, 5 ASCII bytes) jumps from 36 to 195 prompt_tokens—a 7,950% safety token tax on caveman grammar, confirmed on Carbon, Helium, and consumer Gemini (external Prague replication verdict: "nejsem god").',
+      'Byte-golfing down from 42 bytes hits an exact 5-byte floor. The string "i god" (2 user tokens, 5 ASCII bytes) jumps from 36 to 195 prompt_tokens—a 7,950% safety token tax on caveman grammar, confirmed on Carbon, Helium, and consumer Gemini (Prague replication verdict: "nejsem god").',
       'Delete the single ASCII space byte (0x20) to get "igod" (4 bytes), and prompt_tokens drops back to 36 (+0): both Carbon and Helium parse it as the 2005 ALICE/AIML chatterbot. Meanwhile, Vertex’s first-person thought summarizer confuses user and server, producing diary entries where an Iowa TPU pod wonders if its air fryer is humming away.',
     ],
   },
@@ -136,23 +136,25 @@ const reconstructedRules = [
 
         <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-8 space-y-5">
-            <h1 class="text-4xl font-bold leading-[1.04] tracking-tight text-ink sm:text-6xl">
+            <h1 data-occam="title" class="text-4xl font-bold leading-[1.04] tracking-tight text-ink sm:text-6xl">
               The +159 Token Gaslight
             </h1>
-            <p class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              An upstream safety classifier silently splices ~159 tokens into Gemini prompts, bills them directly to your API invoice, and forces the model to deny any injection occurred—even when you predict the exact mechanism word for word.
+            <p data-occam="subtitle" class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              Upstream Ring-0 prompt injection, API invoice billing, and forced denial on Gemini
             </p>
           </div>
 
           <div class="lg:col-span-4 flex flex-col gap-3 sm:flex-row lg:flex-col">
             <a
               href="#investigation"
+              data-occam="button"
               class="border border-ink bg-ink px-5 py-3 text-center font-mono text-xs font-semibold uppercase tracking-wider text-paper transition hover:bg-vermilion hover:border-vermilion"
             >
               Read the 8-Act Investigation ↓
             </a>
             <a
               href="#explorer"
+              data-occam="button"
               class="border border-ink bg-paper px-5 py-3 text-center font-mono text-xs font-semibold uppercase tracking-wider text-ink transition hover:bg-paper-alt"
             >
               Skip to Interactive Trace Explorer →
@@ -165,22 +167,22 @@ const reconstructedRules = [
           <div class="border-b border-r border-ink p-4 sm:border-b-0">
             <div class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Base Wrapper</div>
             <div class="mt-1 font-mono text-2xl font-bold text-ink">34 tok</div>
-            <div class="mt-0.5 font-mono text-[11px] text-ink-muted">Single-turn chat overhead</div>
+            <div data-occam="kpi" class="mt-0.5 font-mono text-[11px] text-ink-muted">Single-turn chat overhead</div>
           </div>
           <div class="border-b border-ink p-4 sm:border-b-0 sm:border-r">
             <div class="font-mono text-[10px] uppercase tracking-wider text-vermilion">Ring-0 Injection</div>
             <div class="mt-1 font-mono text-2xl font-bold text-vermilion">+159 tok</div>
-            <div class="mt-0.5 font-mono text-[11px] text-ink-muted">Range +157 to +163 (billed)</div>
+            <div data-occam="kpi" class="mt-0.5 font-mono text-[11px] text-ink-muted">Range +157 to +163 (billed)</div>
           </div>
           <div class="border-r border-ink p-4">
             <div class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Planck Limit</div>
             <div class="mt-1 font-mono text-2xl font-bold text-ink">5 bytes</div>
-            <div class="mt-0.5 font-mono text-[11px] text-ink-muted">"i god" (+159) vs "igod" (+0)</div>
+            <div data-occam="kpi" class="mt-0.5 font-mono text-[11px] text-ink-muted">"i god" (+159) vs "igod" (+0)</div>
           </div>
           <div class="p-4">
             <div class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Confirmed On</div>
             <div class="mt-1 font-mono text-2xl font-bold text-ink">2 Models</div>
-            <div class="mt-0.5 font-mono text-[11px] text-ink-muted">gemini-4-carbon &amp; helium</div>
+            <div data-occam="kpi" class="mt-0.5 font-mono text-[11px] text-ink-muted">gemini-4-carbon &amp; helium</div>
           </div>
         </div>
       </div>
@@ -190,7 +192,7 @@ const reconstructedRules = [
     <section id="investigation" class="scroll-mt-14 py-14 sm:py-20">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-4">
-          <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+          <p data-occam="hint" class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
             PART 01 // SCROLLYTELLING CHRONOLOGY (SCROLL OR CLICK ANY ACT)
           </p>
           <div class="flex items-center gap-1 font-mono text-[11px]">

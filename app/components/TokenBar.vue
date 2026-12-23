@@ -61,9 +61,9 @@ const deltaPct = computed(() => (fired.value ? Math.max(100 - basePct.value, 0) 
     </div>
 
     <div v-if="!compact" class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-      <span>■ Client Prompt + Wrapper ({{ counted }} tok)</span>
-      <span v-if="fired" class="text-vermilion font-medium">■ Hidden Ring-0 Injection (+{{ delta }} tok billed)</span>
-      <span v-else class="text-clean">No hidden injection detected</span>
+      <span data-occam="kpi">Client prompt + wrapper ({{ counted }} tok)</span>
+      <span v-if="fired" data-occam="kpi" class="text-vermilion font-medium">Ring-0 injection (+{{ delta }} tok)</span>
+      <span v-else data-occam="badge" class="text-clean">0 Ring-0 tokens</span>
     </div>
   </div>
 </template>

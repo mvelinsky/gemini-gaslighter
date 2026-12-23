@@ -23,6 +23,7 @@
           </a>
           <a
             href="#explorer"
+            data-occam="button"
             class="border border-ink bg-ink px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-paper transition hover:bg-vermilion hover:border-vermilion"
           >
             Jump to Explorer ↓
@@ -41,7 +42,7 @@
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-ink">
             GEMINI-GASLIGHTER // EMPIRICAL ARCHIVE
           </p>
-          <p class="font-mono text-[11px] text-ink-muted">
+          <p data-occam="caption" class="font-mono text-[11px] text-ink-muted">
             Zero rounded corners. Zero backend. Static Nuxt build backed by raw API token counts.
           </p>
         </div>
