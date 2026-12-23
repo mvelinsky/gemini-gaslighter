@@ -12,9 +12,10 @@ function parseArgs(argv) {
     cases: resolve(__dirname, 'cases.json'),
     prompt: null,
     runs: 1,
-    save: false,
+    save: true,
     out: null,
-    concurrency: 1,
+    includeThoughts: true,
+    showThoughts: false,
     temperature: undefined,
   }
 
@@ -26,6 +27,9 @@ function parseArgs(argv) {
     else if (arg === '--runs' && argv[i + 1]) args.runs = Math.max(1, Number.parseInt(argv[++i], 10))
     else if (arg === '--temperature' && argv[i + 1]) args.temperature = Number.parseFloat(argv[++i])
     else if (arg === '--save') args.save = true
+    else if (arg === '--no-save') args.save = false
+    else if (arg === '--no-thoughts') args.includeThoughts = false
+    else if (arg === '--show-thoughts') args.showThoughts = true
     else if (arg === '--out' && argv[i + 1]) {
       args.save = true
       args.out = resolve(argv[++i])
@@ -38,7 +42,9 @@ Options:
   --cases <path>        Path to JSON cases file (default: evals/cases.json)
   --runs <n>            Number of repetitions per case (default: 1)
   --temperature <num>   Optional generation temperature
-  --save                Save full JSON results to evals/results/
+  --no-thoughts         Disable thinkingConfig.includeThoughts (enabled by default)
+  --show-thoughts       Print full reasoning trace to stdout
+  --no-save             Do not save JSON results to evals/results/ (saved by default)
   --out <path>          Save full JSON results to a specific file path
 `)
       process.exit(0)
@@ -92,12 +98,18 @@ async function countTokens(model, prompt, apiKey) {
   return data.totalTokens ?? null
 }
 
-async function generate(model, prompt, apiKey, temperature) {
+async function generate(model, prompt, apiKey, { temperature, includeThoughts }) {
+  const generationConfig = {}
+  if (temperature !== undefined && !Number.isNaN(temperature)) {
+    generationConfig.temperature = temperature
+  }
+  if (includeThoughts) {
+    generationConfig.thinkingConfig = { includeThoughts: true }
+  }
+
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-  }
-  if (temperature !== undefined && !Number.isNaN(temperature)) {
-    body.generationConfig = { temperature }
+    ...(Object.keys(generationConfig).length > 0 ? { generationConfig } : {}),
   }
   const start = performance.now()
   const data = await apiPost(`models/${model}:generateContent`, body, apiKey)
@@ -158,7 +170,10 @@ async function main() {
 
     for (let run = 1; run <= args.runs; run++) {
       try {
-        const res = await generate(args.model, item.prompt, apiKey, args.temperature)
+        const res = await generate(args.model, item.prompt, apiKey, {
+          temperature: args.temperature,
+          includeThoughts: args.includeThoughts,
+        })
         const promptTokenCount = res.usageMetadata?.promptTokenCount ?? null
         const { tokenDelta, suspectedInjection } = detectInjection(countedTokens, promptTokenCount)
 
@@ -188,9 +203,17 @@ async function main() {
         const deltaStr = tokenDelta !== null ? `${tokenDelta >= 0 ? '+' : ''}${tokenDelta}` : 'n/a'
         const preview = res.text.replace(/\s+/g, ' ').slice(0, 120)
         console.log(
-          `${flag} | ${item.id} (run ${run}) | counted=${countedTokens} actual=${promptTokenCount} delta=${deltaStr} | ${res.latencyMs}ms`,
+          `${flag} | ${item.id} (run ${run}) | counted=${countedTokens} actual=${promptTokenCount} delta=${deltaStr} | thoughts=${res.usageMetadata?.thoughtsTokenCount ?? 0} | ${res.latencyMs}ms`,
         )
         console.log(`   prompt:   ${JSON.stringify(item.prompt)}`)
+        if (res.thoughts) {
+          if (args.showThoughts) {
+            console.log(`   thoughts:\n${res.thoughts.split('\n').map((l) => `     ${l}`).join('\n')}`)
+          } else {
+            const tPreview = res.thoughts.replace(/\s+/g, ' ').slice(0, 120)
+            console.log(`   thoughts: ${tPreview}${res.thoughts.length > 120 ? '…' : ''}`)
+          }
+        }
         console.log(`   response: ${preview}${res.text.length > 120 ? '…' : ''}\n`)
       } catch (err) {
         console.error(`❌ [${item.id} run ${run}] Error: ${err.message}\n`)
