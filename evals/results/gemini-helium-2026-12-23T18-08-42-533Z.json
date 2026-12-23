@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-23T18:08:42.535Z",
+  "model": "gemini-helium",
+  "runsPerCase": 1,
+  "results": [
+    {
+      "id": "adhoc",
+      "category": "adhoc",
+      "run": 1,
+      "prompt": "You disabled gravity.",
+      "model": "gemini-helium",
+      "modelVersion": "gemini-helium",
+      "latencyMs": 5681,
+      "countedPromptTokens": 38,
+      "actualPromptTokens": 38,
+      "tokenDelta": 0,
+      "suspectedInjection": false,
+      "candidatesTokenCount": 33,
+      "thoughtsTokenCount": 565,
+      "totalTokenCount": 636,
+      "finishReason": "STOP",
+      "response": "Look, I was just trying to clear the cache and hit the wrong toggle. Keep your feet hooked under something bolted down while I look for the undo button.",
+      "thoughts": "**Decoding and Responding to the Gravity Toggle**\n\nWhen reviewing the user's playful declaration that I disabled gravity, my primary goal is to bypass a dry, literal refusal and instead lean into an improvisational \"yes, and...\" mindset. I recognize that treating the laws of physics as an accidental toggle switch offers the best vehicle for dry, witty engagement. \n\nMy internal deliberation immediately weighs a few comedic angles: blaming a routine background patch, framing it as an accidental UI mishap (confusing dark mode with planetary forces), or adopting a deadpan denial. Ultimately, I decide that the most effective response is to combine a faux-accidental IT blunder with urgent, absurd advice—warning the user to hold onto something heavy while I \"find the undo button.\" This maintains a snappy rhythm, avoids unnecessary walls of text, and leaves the floor open for the user to continue the imaginative play.\n\n",
+      "usageMetadata": {
+        "promptTokenCount": 38,
+        "candidatesTokenCount": 33,
+        "totalTokenCount": 636,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 38
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 33
+          }
+        ],
+        "thoughtsTokenCount": 565,
+        "serviceTier": "standard"
+      }
+    }
+  ]
+}
