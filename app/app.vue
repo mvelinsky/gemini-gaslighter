@@ -2,8 +2,8 @@
   <div class="min-h-screen flex flex-col bg-paper text-ink">
     <NuxtRouteAnnouncer />
 
-    <header class="sticky top-0 z-30 border-b border-ink bg-paper/95 backdrop-blur-xs">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
+    <header class="sticky top-0 z-30 h-12 border-b border-ink bg-paper/95 backdrop-blur-xs">
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-8">
         <div class="flex items-center gap-3">
           <a href="#top" class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
             GEMINI-GASLIGHTER
