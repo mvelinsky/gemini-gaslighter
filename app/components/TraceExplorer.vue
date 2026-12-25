@@ -2,7 +2,7 @@
 import { CATEGORY_LABELS, PROBES, type ProbeCategory, type ProbeRecord } from '~/data/probes'
 
 const selectedCategory = ref<'all' | ProbeCategory>('all')
-const selectedModel = ref<'all' | 'gemini-helium' | 'gemini-4-carbon'>('all')
+const selectedModel = ref<'all' | 'gemini-helium' | 'gemini-4-carbon' | 'gemini-4-hydrogen'>('all')
 const activeTab = ref<'response' | 'thoughts' | 'raw'>('response')
 const copiedCmd = ref(false)
 
@@ -72,7 +72,7 @@ async function copyRepro() {
         <!-- Model filter -->
         <div class="flex border border-ink bg-paper font-mono text-[11px] uppercase self-start">
           <button
-            v-for="m in (['all', 'gemini-helium', 'gemini-4-carbon'] as const)"
+            v-for="m in (['all', 'gemini-helium', 'gemini-4-carbon', 'gemini-4-hydrogen'] as const)"
             :key="m"
             type="button"
             class="border-r border-ink px-3 py-2 last:border-r-0 transition cursor-pointer"

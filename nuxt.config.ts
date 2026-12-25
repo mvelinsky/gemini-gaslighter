@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
-      title: 'The +159 Token Gaslight — Vertex Ring-0 Classifier Investigation',
+      title: 'The Gemini Classifier That Tells You to Touch Grass',
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
