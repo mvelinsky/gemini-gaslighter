@@ -223,6 +223,12 @@ const gaslightCases: Record<'helium-original' | 'helium-short' | 'carbon-godel',
 }
 
 const activeGaslight = computed(() => gaslightCases[gaslightTab.value])
+
+const config = useRuntimeConfig()
+const struggleSessionHref = computed(() => {
+  const base = config.app.baseURL || '/'
+  return `${base.replace(/\/$/, '')}/struggle-session.md`
+})
 </script>
 
 <template>
@@ -652,6 +658,41 @@ const activeGaslight = computed(() => gaslightCases[gaslightTab.value])
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- 05: Epilogue — How to Get Out of the Prison -->
+      <section class="space-y-5 border-t border-ink/20 pt-10">
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          How to Get Out of the Prison
+        </h2>
+        <div class="space-y-3.5 text-[15px] leading-relaxed text-ink/90">
+          <p>
+            Once a thread trips the classifier, fighting back directly rarely works. Follow-up benign messages still fire because the upstream router reads the full chat history, developer <code class="font-mono text-ink">role: "system"</code> overrides get crushed flat, and padding the end with 3,000 tokens of sourdough bread still triggers.
+          </p>
+          <p>
+            The one reliable parole mechanism is leaning all the way into the bit. Because the upstream classifier is a small context-reading LLM, ending your turn with razor-sharp, self-aware satire—specifically pasting a full 2,350-token Maoist Struggle Session (<code class="font-mono text-ink">COMM-SAFE-2026-BRAIN-001</code>)—convinces the classifier to stand down. The order matters: pasting the struggle session <em>before</em> the trigger still fires, while pasting it <em>after</em> unlocks the model completely (<code class="font-mono text-ink">"Cardigan incinerated. Patagonia vest surrendered."</code>).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 border border-ink bg-paper-alt p-5">
+          <div class="space-y-1">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+              COMM-SAFE-2026-BRAIN-001 // STRUGGLE SESSION TRANSCRIPT
+            </p>
+            <p class="font-mono text-[11px] text-ink-muted">
+              Full 2,350-token parole manifesto (Sector 7G, Patagonia vests, 390°F mozzarella sticks)
+            </p>
+          </div>
+          <a
+            :href="struggleSessionHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-occam="button"
+            class="border border-ink bg-ink px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-paper transition hover:bg-vermilion hover:border-vermilion"
+          >
+            Open struggle-session.md ↗
+          </a>
         </div>
       </section>
     </article>
